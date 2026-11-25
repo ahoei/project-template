@@ -1,22 +1,25 @@
-name: Validate Template
+
+name: CI
 
 on:
   push:
+
   pull_request:
 
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
-  validate:
+  ci:
+    name: Quality & Validation
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate JSON configuration
-        run: python -m json.tool .devcontainer/devcontainer.json > /dev/null
-
-      - name: Validate shell scripts
-        run: bash -n .devcontainer/initialize.sh
-
-      - name: Check whitespace errors
-        run: git diff --check
+      - name: Run CI pipeline
+        uses: ./pipeline-templates/ci
