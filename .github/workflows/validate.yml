@@ -1,0 +1,22 @@
+name: Validate Template
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate JSON configuration
+        run: python -m json.tool .devcontainer/devcontainer.json > /dev/null
+
+      - name: Validate shell scripts
+        run: bash -n .devcontainer/initialize.sh
+
+      - name: Check whitespace errors
+        run: git diff --check
