@@ -49,9 +49,9 @@ format: ## Format source code
 test: ## Run automated tests
 	@echo "[TEST] Running test suite..."
 
-.PHONY: validate
-validate: ## Validate project configuration and structure
-	@echo "[VALIDATE] Validating project..."
+.PHONY: security
+security: ## Run security check
+	@echo "TODO: Implement security and vulnerability scanning"
 
 # ---------------------------------------------------------------------------
 # Build
