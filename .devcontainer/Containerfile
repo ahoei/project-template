@@ -18,6 +18,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     sudo \
     make \
     procps \
+    shellcheck \
     && groupadd --gid $USER_GID $USERNAME \
     && useradd --uid $USER_UID --gid $USER_GID -m -s /bin/bash $USERNAME \
     && echo "$USERNAME ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/$USERNAME \
